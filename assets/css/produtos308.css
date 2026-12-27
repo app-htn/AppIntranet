@@ -1,0 +1,227 @@
+/* Produtos e campanhas • HTN Intranet */
+.shoe-filters .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px 10px;align-items:start}
+.shoe-filters .fields>.branch-field,.shoe-filters .fields>.wide{grid-column:1/-1}
+.shoe-filters .field{min-width:0}
+.shoe-filters input,.shoe-filters select{min-width:0;max-width:100%;width:100%;text-overflow:ellipsis}
+.shoe-filters .field input[type=date]{box-sizing:border-box;padding-inline:8px;font-size:13px;min-height:45px}
+.shoe-filters #shoes-line{margin:0;height:46px;font-size:14px}
+.sales-line{display:grid;gap:7px}
+.sales-line #shoes-choice{min-width:0}
+#shoes-line-alert{font-size:12px;line-height:1.5;color:var(--muted)}
+#shoes-retry{display:inline-flex;align-items:center;gap:5px;padding:5px 0;color:var(--accent);font-size:12px;font-weight:700}
+.shoe-filters .form-actions>.btn{flex:1}
+.shoe-card{padding:13px;background:var(--panel);border:1px solid var(--line);border-radius:22px;color:var(--text);min-width:0}
+.shoe-head{display:grid;grid-template-columns:clamp(102px,31vw,136px) minmax(0,1fr);gap:14px;align-items:center}
+.shoe-thumb,.shoe-zoom{background:var(--raised);margin:0}
+.shoe-thumb{width:100%;aspect-ratio:1/1;min-height:105px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:7px;position:relative;border-radius:15px;color:var(--muted);border:1px solid var(--line);overflow:hidden;padding:0}
+.shoe-thumb:disabled,.consulta-original [data-photo]:disabled{opacity:1}
+.shoe-thumb>i{font-size:25px}.shoe-thumb small{font-size:11px}
+.shoe-thumb.ready,.consulta-original .consulta-photo.ready{background:#fff;cursor:zoom-in}
+.shoe-thumb img{width:100%;height:100%;object-fit:contain;position:absolute;inset:0}
+.shoe-expand{position:absolute;right:7px;bottom:7px;display:grid;place-items:center;width:24px;height:24px;border-radius:100%;background:#121720bd;color:#fff;font-size:11px}
+.lookup-photo .shoe-expand{width:31px;height:31px;right:11px;bottom:11px;font-size:14px}
+.shoe-info{display:grid;gap:5px;overflow-wrap:anywhere;min-width:0}
+.shoe-brand{font-size:18px;line-height:1.2;letter-spacing:-.035em}
+.shoe-model{font-size:13px;font-weight:650;line-height:1.3}
+.shoe-model small,.shoe-detail,.shoe-codes{font-weight:500;color:var(--muted);font-size:11px;line-height:1.4}
+.shoe-model small{display:block;margin-bottom:1px}
+.shoe-codes{display:flex;flex-wrap:wrap;gap:4px 12px}
+.shoe-codes b{font-variant-numeric:tabular-nums;color:var(--text)}
+.shoe-figures{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-top:13px}
+.shoe-figures>div{display:flex;align-items:center;gap:6px;background:var(--subtle);padding:10px 12px;border-radius:13px;min-width:0;color:var(--muted);font-size:12px;font-weight:550}
+.shoe-figures i{font-size:14px}
+.shoe-figures strong{font-size:19px;font-variant-numeric:tabular-nums;letter-spacing:-.03em;font-weight:750;color:var(--text);margin-left:auto;overflow-wrap:anywhere}
+.top-product .shoe-figures>div:last-child strong,.zero-product .shoe-figures>div:first-child strong{color:var(--accent)}
+.shoe-extras{margin-top:10px}
+.shoe-extras summary{list-style:none;display:flex;align-items:center;gap:10px;justify-content:space-between;color:var(--muted);font-size:12px;font-weight:600;padding:5px 1px;cursor:pointer}
+.shoe-extras summary::-webkit-details-marker{display:none}
+.shoe-extras[open] summary>i{transform:rotate(180deg)}
+.shoe-extras dl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:8px 0 5px;padding:12px 0 0;border-top:1px solid var(--line)}
+.shoe-extras dl dt{color:var(--muted);font-size:11px}.shoe-extras dl dd{margin:3px 0 0;overflow-wrap:anywhere;font-size:13px;font-weight:600}
+.shoe-zoom{border-radius:18px;overflow:hidden;background:var(--surface)}
+.shoe-zoom img{display:block;width:100%;max-height:65vh;object-fit:contain;background:#fff;border-radius:16px}
+.shoe-zoom figcaption{text-align:center;color:var(--text);font-size:14px;line-height:1.45;font-weight:600;overflow-wrap:anywhere;margin:14px 4px 0}
+.shoe-grid.insight-records{grid-template-columns:repeat(auto-fit,minmax(min(100%,330px),1fr));align-items:start}
+@media(min-width:700px){
+ .shoe-filters .fields{grid-template-columns:minmax(135px,1fr) minmax(0,2fr)}
+ .shoe-filters .fields>.branch-field,.shoe-filters .fields>.sales-line{grid-column:auto}
+ .shoe-filters .form-actions>.btn{max-width:340px}
+}
+@media(max-width:370px){
+ .shoe-card{padding:11px;border-radius:19px}.shoe-head{gap:10px;grid-template-columns:94px minmax(0,1fr)}
+ .shoe-figures i{display:none}.shoe-figures>div{padding:10px}.shoe-brand{font-size:16px}
+ .shoe-filters.panel{padding:13px}.shoe-filters .field input[type=date]{padding-inline:4px;font-size:12px}
+}
+/* Seleção de campanha */
+.modal.campaign-picker{align-items:center;padding:14px}
+.modal.campaign-picker .modal-card{display:flex;flex-direction:column;max-width:490px;max-height:86vh;max-height:86dvh;overflow:hidden;border-radius:25px;padding:17px;box-shadow:0 22px 80px #0006}
+.campaign-picker .modal-card header{flex:none;margin:0 0 10px}
+.campaign-picker .modal-card #modal-body{display:block;overflow:auto;min-height:0;overscroll-behavior:contain}
+.campaign-picker #bip-results .bip-campaigns{grid-template-columns:minmax(0,1fr);margin:0;gap:8px}
+.campaign-picker .bip-campaign-card{background:var(--raised);padding:13px;min-height:77px}
+.campaign-picker .bip-campaign-card:active{border-color:var(--accent)}
+.campaign-picker .bip-campaign-card[hidden],.campaign-picker #campaign-empty[hidden],.lookup-fields [hidden]{display:none!important}
+.campaign-picker .bip-campaign-icon{width:39px;height:39px;font-size:19px;border-radius:13px}
+.campaign-summary{display:flex;justify-content:space-between;gap:9px;align-items:center;padding:0 2px 14px;color:var(--muted);font-size:13px}
+.campaign-summary>span{display:flex;gap:7px;align-items:center;color:var(--text);font-weight:600}
+.campaign-summary i{color:var(--accent)}
+.campaign-summary small{font-size:12px}
+.campaign-search{display:flex;gap:8px;align-items:center;background:var(--subtle);border:1px solid var(--line);border-radius:13px;padding-left:12px;color:var(--muted);margin-bottom:12px}
+.campaign-search input[type=search]{background:none;border:0;box-shadow:none;font-size:14px;margin:0;padding:10px 10px 10px 0;min-width:0;flex:1}
+@media(max-width:370px){.modal.campaign-picker{padding:10px}.modal.campaign-picker .modal-card{padding:13px}.campaign-picker .bip-campaign-card{gap:8px;padding:10px}}
+/* Consulta de produto */
+.consulta-original .consulta-fields.lookup-fields{display:grid;grid-template-columns:clamp(78px,24%,115px) minmax(0,1fr);align-items:start;column-gap:9px}
+.lookup-fields>.field{min-width:0;line-height:15px;color:var(--muted);font-size:12px}
+.lookup-fields .branch-field>small,.lookup-fields .admin-inline{display:none}
+.lookup-fields .branch-control,.lookup-fields .consulta-input{padding:0 7px;gap:5px;margin:0;min-width:0;height:49px}
+.lookup-fields .branch-control>i{font-size:13px}
+.lookup-fields .branch-control input[name=filial],.lookup-fields #lookup-code{margin:0;min-height:0;height:44px;min-width:0;font-size:16px;line-height:1.1;letter-spacing:0;font-variant-numeric:tabular-nums;padding:6px 0!important;color:var(--text);font-weight:650;width:0;flex:1}
+.lookup-fields #lookup-code{padding-left:2px!important}
+.lookup-fields #lookup-code::placeholder{color:var(--muted);font-weight:450}
+.lookup-fields .branch-control:focus-within,.lookup-fields .consulta-input:focus-within{border-color:var(--consulta-accent)}
+.lookup-fields .icon-btn{height:35px;width:35px;border:0;font-size:17px;color:var(--text);padding:0}
+.lookup-fields #scan-product{background:var(--subtle);color:var(--consulta-accent);border-radius:11px}
+.lookup-fields #consulta-clear{width:27px;font-size:13px;color:var(--muted);background:none}
+.lookup-options{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:10px 0 13px;gap:5px 9px}
+.lookup-options .consulta-mode{margin:0;white-space:nowrap;font-size:11px;gap:6px}
+.lookup-options .consulta-mode input{margin:0;accent-color:var(--consulta-accent)}
+.lookup-options .consulta-hint{font-size:11px}
+.lookup-found{min-width:0;overflow-anchor:none}
+.lookup-top{display:flex;align-items:center;justify-content:space-between;gap:15px;font-size:13px;font-weight:700;padding:4px 2px 10px}
+.lookup-top span,.lookup-top button{display:flex;align-items:center;gap:7px}
+.lookup-top span i{color:var(--consulta-accent)}
+.lookup-top button{border-radius:30px;color:var(--text);background:var(--raised);border:1px solid var(--line);font-size:12px;font-weight:650;min-height:35px;padding:7px 12px}
+.lookup-body{min-width:0;display:grid;gap:12px;grid-template-columns:minmax(0,1fr);align-items:start}
+.consulta-original .lookup-body .panel{min-width:0;margin:0}
+.consulta-original .lookup-body .lookup-photo{height:clamp(148px,25vh,235px)!important;height:clamp(148px,25dvh,235px)!important}
+.consulta-original.consulta-compact .lookup-body .lookup-photo{height:155px!important}
+.lookup-meta{display:grid;gap:5px;padding:13px 15px;overflow-wrap:anywhere}
+.lookup-meta h3{font-size:18px;line-height:1.22;margin:0;letter-spacing:-.025em;color:var(--text)}
+.lookup-row,.lookup-cost{display:flex;align-items:baseline;gap:5px 10px;flex-wrap:wrap}
+.lookup-row>span{font-size:12px;letter-spacing:.035em;font-weight:800;color:var(--consulta-accent)}
+.lookup-meta p,.lookup-cost del,.lookup-meta small{color:var(--muted);font-size:12px;line-height:1.35;margin:0}
+.lookup-row small,.lookup-cost small{margin-left:auto;font-variant-numeric:tabular-nums}
+.lookup-cost strong{font-weight:750;color:var(--text);font-size:18px;letter-spacing:-.02em}
+.lookup-cost small i{font-size:15px}
+.lookup-stock .consulta-heading{margin:0 0 12px}
+.lookup-stock .consulta-heading>div{display:grid;gap:4px}
+.lookup-stock .consulta-heading .lookup-total{display:grid;text-align:right;gap:2px}
+.consulta-original .lookup-stock .consulta-grade{grid-template-columns:repeat(auto-fit,minmax(59px,1fr))}
+.consulta-original .lookup-stock .consulta-grade>div{padding:10px 3px;gap:5px}
+.consulta-original .lookup-stock .consulta-grade strong{font-size:18px;line-height:1.1;font-variant-numeric:tabular-nums}
+.consulta-original .lookup-stock .consulta-grade strong span{font-size:10px;font-weight:550}
+.consulta-original .lookup-stock .consulta-grade small{font-size:12px;color:var(--text);font-weight:600}
+.consulta-original .lookup-stock .consulta-grade .out-of-stock{background:var(--subtle);border-color:var(--line)}
+.consulta-original .lookup-stock .out-of-stock strong,.consulta-original .lookup-stock .out-of-stock small{color:var(--muted)}
+@media(min-width:720px){
+ .lookup-body{grid-template-columns:minmax(265px,1fr) minmax(0,1.05fr)}
+ .consulta-original .lookup-body .lookup-photo{height:260px!important}
+ .consulta-original .lookup-stock .consulta-grade{grid-template-columns:repeat(auto-fit,minmax(68px,1fr))}
+ .lookup-fields #lookup-code{font-size:17px}
+}
+@media(max-width:370px){
+ .consulta-original .consulta-query{padding:12px}
+ .consulta-original .consulta-fields.lookup-fields{grid-template-columns:68px minmax(0,1fr);column-gap:7px}
+ .lookup-fields .branch-control,.lookup-fields .consulta-input{padding:0 5px;gap:3px}
+ .lookup-fields #consulta-clear{width:20px}
+ .lookup-fields .branch-control>i{font-size:11px}
+ .lookup-fields .branch-control input[name=filial],.lookup-fields #lookup-code{font-size:14px}
+ .lookup-options .consulta-hint,.lookup-options .consulta-mode{font-size:10px}
+ .lookup-meta{padding:12px}.lookup-meta h3{font-size:16px}
+ .lookup-row small,.lookup-cost small{font-size:11px}
+ .consulta-original .lookup-stock .consulta-grade{grid-template-columns:repeat(auto-fit,minmax(53px,1fr))}
+ .consulta-original .lookup-stock .consulta-grade strong{font-size:16px}
+}
+.consulta-original .consulta-photo .shoe-expand i{font-size:14px;line-height:1}
+.shoe-thumb:disabled:not(.waiting),.consulta-original .consulta-photo:disabled:not(.waiting){cursor:default}
+.lookup-fields #lookup-code:focus,.lookup-fields .branch-control input:focus{outline:0}
+
+/* 31.8 • Catálogo mobile, com navegação independente da consulta por código */
+.catalog-switch{justify-content:flex-start;margin:0 0 12px;gap:10px}
+.catalog-switch .bi-chevron-right{margin-left:auto}
+.catalog-query,.catalog-controls{margin-bottom:12px;display:grid;gap:10px}
+.catalog-query .fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.catalog-query .field,.catalog-controls .field{min-width:0}
+.catalog-query .field input,.catalog-controls input,.catalog-controls select{width:100%;min-width:0;max-width:100%}
+.catalog-query .form-actions{margin-top:0}
+.catalog-filter-row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.catalog-count{font-size:12px;color:var(--muted);font-weight:650;margin:0 3px 10px;min-height:1em}
+.catalog-grid{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(min(100%,305px),1fr))}
+.catalog-card{padding:12px;min-width:0;display:grid;gap:10px}
+.catalog-card-core{display:grid;grid-template-columns:minmax(0,104px) minmax(0,1fr);gap:12px;align-items:start}
+.catalog-thumb{min-height:104px}
+.catalog-meta{display:grid;gap:4px;min-width:0;overflow-wrap:anywhere}
+.catalog-brand{color:var(--accent);font-size:11px;font-weight:750;text-transform:uppercase;letter-spacing:.02em}
+.catalog-meta h3{font-size:15px;line-height:1.25}
+.catalog-meta small{line-height:1.3}
+.catalog-price{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:3px}
+.catalog-price strong{font-size:15px;line-height:1.2}
+.catalog-price del{color:var(--muted);font-size:11px}
+.catalog-card-footer{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:6px;padding-top:9px}
+.catalog-card-footer>span{color:var(--muted);font-size:12px;line-height:1.2}
+.catalog-card-footer .btn{flex-shrink:0}
+.catalog-pages{display:flex;align-items:center;justify-content:space-between;gap:6px;padding:12px 0}
+.catalog-pages small{text-align:center}
+.catalog-tip{padding:10px 4px}
+@media(max-width:360px){.catalog-query .fields{grid-template-columns:1fr}.catalog-card-core{grid-template-columns:88px minmax(0,1fr)}.catalog-thumb{min-height:88px}.catalog-card{padding:10px}}
+
+.catalog-advanced summary{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:650;color:var(--text);cursor:pointer;padding:8px 1px;list-style:none}
+.catalog-advanced summary::-webkit-details-marker{display:none}
+.catalog-advanced summary:after{content:"+";margin-left:auto;font-size:18px;color:var(--muted)}
+.catalog-advanced[open] summary:after{content:"−"}
+.catalog-advanced[open] .catalog-filter-row{margin-top:9px}
+
+/* 31.9 • Consulta Produto 2025 (cadastro geral, sem estoque de filial) */
+.catalog-search-fields{display:grid;gap:12px}
+.catalog-global .form-actions{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px}
+.catalog-global .field{min-width:0}
+.catalog-category-tag{display:inline-flex;align-items:center;justify-self:start;max-width:100%;padding:4px 8px;border:1px solid var(--line);background:var(--raised);color:var(--muted);font-size:11px;font-weight:650;border-radius:7px;overflow-wrap:anywhere}
+
+.catalog-count{display:grid;gap:3px}
+.catalog-count>small{font-size:11px;line-height:1.35}
+.catalog-limit-note{font-weight:500;color:var(--muted)}
+.catalog-more{margin:12px 0 4px}
+
+/* Indicadores: seleção não bloqueante de linhas. */
+.sales-line-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.sales-line-actions .btn{min-height:32px;flex:0 1 auto;font-size:11px;padding:6px 10px}
+.sales-line-actions [hidden]{display:none!important}
+#shoes-line-alert:empty{display:none}
+#shoes-line-alert{color:var(--muted);font-size:12px;line-height:1.4}
+
+.sales-snapshot{display:flex;align-items:center;gap:7px;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin:8px 0 12px;font-size:12px;font-weight:650}
+
+/* Consulta 2025 - original API workflow within the Intranet theme. */
+.catalog-details{display:grid;gap:0}
+.catalog-details>div{display:grid;gap:4px;padding:11px 0;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.catalog-details small{color:var(--muted);font-size:12px}
+.catalog-details strong{font-size:14px;font-weight:650}
+.catalog-query .catalog-advanced input{min-width:0;width:100%}
+
+/* Consulta Produto 2025 • detalhes recolhíveis no próprio cartão. */
+.catalog-reveal-card{position:relative;overflow:hidden;display:block;min-width:0;margin:0;isolation:isolate}
+.catalog-reveal-card .catalog-summary{display:flex;flex-direction:column;gap:12px;height:100%}
+.catalog-reveal-card .catalog-card-core{display:flex;flex-direction:column;gap:10px;cursor:pointer}
+.catalog-reveal-card .catalog-thumb{height:190px;min-height:190px;aspect-ratio:auto}
+.catalog-reveal-card .catalog-meta{width:100%}
+.catalog-reveal-card .catalog-meta h3{margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.5em}
+.catalog-reveal-card .catalog-color-summary{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.catalog-reveal-card .catalog-card-footer{margin-top:auto;flex-wrap:wrap}
+.catalog-reveal-card .catalog-card-footer .btn{white-space:normal}
+.catalog-reveal{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;min-height:0;border-radius:inherit;background:var(--surface);color:var(--text);clip-path:inset(0 0 100% 0 round 20px);visibility:hidden;pointer-events:none;transition:clip-path .3s cubic-bezier(.2,.7,.2,1),visibility 0s linear .3s}
+.catalog-reveal-card.is-revealed .catalog-reveal{clip-path:inset(0 0 0 0 round 20px);visibility:visible;pointer-events:auto;transition:clip-path .3s cubic-bezier(.2,.7,.2,1),visibility 0s linear}
+.catalog-reveal-header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex:none;padding:12px 14px;border-bottom:1px solid var(--line)}
+.catalog-reveal-header strong{font-size:15px;line-height:1.3}
+.catalog-reveal-close{flex:none;width:40px;height:40px;border:1px solid var(--line);border-radius:13px;background:var(--raised);color:var(--text);display:grid;place-items:center}
+.catalog-reveal-scroll{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;touch-action:pan-y;padding:1px 14px 14px;scrollbar-width:thin}
+.catalog-reveal-scroll .catalog-details>div:last-child{border-bottom:none}
+@media(max-width:360px){.catalog-reveal-card .catalog-thumb{height:154px;min-height:154px}}
+@media(prefers-reduced-motion:reduce){.catalog-reveal,.catalog-reveal-card.is-revealed .catalog-reveal{transition:none}}
+
+/* Consulta 2025 • recolher o formulário completo sem perder os campos. */
+.catalog-toggle-filters{display:flex;align-items:center;justify-content:flex-start;gap:10px;margin:0 0 10px;min-height:44px}
+.catalog-toggle-filters .catalog-toggle-chevron{margin-left:auto}
+.catalog-filter-collapse{display:grid;grid-template-rows:1fr;opacity:1;visibility:visible;transition:grid-template-rows .28s cubic-bezier(.2,.7,.2,1),opacity .2s ease,visibility 0s linear}
+.catalog-filter-collapse>.catalog-filter-inner{min-height:0;overflow:hidden;display:flow-root}
+.catalog-filter-collapse.is-collapsed{grid-template-rows:0fr;opacity:0;visibility:hidden;pointer-events:none;transition:grid-template-rows .28s cubic-bezier(.2,.7,.2,1),opacity .2s ease,visibility 0s linear .28s}
+@media(prefers-reduced-motion:reduce){.catalog-filter-collapse,.catalog-filter-collapse.is-collapsed{transition:none}}

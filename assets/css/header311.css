@@ -1,0 +1,45 @@
+/* Header com atalhos corporativos. Segunda faixa somente em larguras compactas. */
+.topbar.portal-header{gap:7px}
+.portal-actions{display:flex;align-items:center;gap:6px;flex:none}
+.portal-actions .icon-btn{position:relative;flex:none}
+.portal-actions .header-badge{position:absolute;right:-3px;top:-4px;min-width:16px;height:16px;line-height:16px;padding:0 3px;border-radius:12px;background:var(--accent);color:#111;font-size:10px;font-weight:800}
+.portal-actions .header-badge[hidden]{display:none}
+@media(max-width:620px){
+ .topbar.portal-header{height:116px;flex:0 0 116px;padding:8px 12px 6px;display:grid;grid-template-columns:40px minmax(0,1fr) auto auto;grid-template-rows:44px 49px;column-gap:7px;row-gap:5px;align-items:center}
+ .portal-header .top-title{min-width:0;overflow:hidden}
+ .portal-header .top-title strong{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .portal-header #drawer-open{grid-column:1;grid-row:1}
+ .portal-header .top-title{grid-column:2;grid-row:1}
+ .portal-header #notice-btn{grid-column:3;grid-row:1}
+ .portal-header #profile-open{grid-column:4;grid-row:1}
+ .portal-actions{grid-column:1/-1;grid-row:2;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%;gap:4px}
+ .portal-actions .icon-btn{width:100%;height:46px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border-radius:12px;font-size:18px;min-width:0}
+ .portal-actions .icon-btn .portal-label{font-size:10px;line-height:12px;color:var(--text);white-space:nowrap;letter-spacing:-.15px}
+ .portal-actions .header-badge{right:10px;top:2px}
+}
+@media(min-width:621px){.portal-label{display:none}}
+.modal.header-hub .modal-card{width:min(100%,560px);max-height:86vh;max-height:86dvh;padding:16px;overflow:hidden;display:flex;flex-direction:column;min-width:0}
+.modal.header-hub #modal-body{display:flex;min-height:0;overflow:hidden}
+.hub-root{display:flex;flex-direction:column;gap:10px;min-height:0;width:100%;max-height:73dvh;overflow:hidden}
+.hub-search{display:flex;align-items:center;gap:10px;background:var(--subtle);border:1px solid var(--line);border-radius:13px;padding:0 12px;flex:none;color:var(--muted)}
+.hub-search input{width:100%;min-width:0;padding:11px 0!important;border:0!important;outline:0;background:transparent;color:var(--text)}
+.hub-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex:none;font-size:12px;color:var(--muted)}
+.hub-toolbar .btn{flex:none}
+.hub-list{display:flex;flex-direction:column;gap:9px;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:1px 2px 4px}
+.hub-card{display:flex;align-items:center;gap:11px;border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--raised);min-width:0;flex:none}
+.hub-icon{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:13px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-size:19px}
+.hub-card-copy{min-width:0;flex:1;display:grid;gap:4px;text-align:left;overflow-wrap:anywhere}
+.hub-card-copy strong{font-size:14px;color:var(--text);line-height:1.3}
+.hub-card-copy small{font-size:12px;color:var(--muted);line-height:1.4}
+.ramal-number{font-size:18px;color:var(--accent);font-variant-numeric:tabular-nums;user-select:text}
+.hub-action{flex:none}
+.weather-cities{display:flex;flex-wrap:wrap;gap:6px;overflow-y:auto;max-height:124px;min-height:38px;padding:2px;flex:none}
+.weather-city{border:1px solid var(--line);background:var(--subtle);color:var(--text);border-radius:12px;padding:8px 10px;font-size:12px;font-weight:650;text-align:left}
+.weather-city.active{color:var(--accent);border-color:var(--accent);background:color-mix(in srgb,var(--accent) 9%,var(--surface))}
+.weather-summary{padding:4px 2px}.weather-summary small{font-size:12px;color:var(--muted)}.weather-summary h3{margin:4px 0 0;font-size:18px}
+.weather-temps{display:flex;gap:20px;padding-top:7px}.weather-temps span{display:grid;gap:3px}.weather-temps b{font-size:18px;color:var(--text)}
+.hub-source{color:var(--muted);font-size:11px;flex:none}
+.task-open{display:flex;align-items:center;gap:10px;flex:1;min-width:0;text-align:left;border:0;background:transparent;color:var(--text);padding:0}
+.task-card.active{border-color:color-mix(in srgb,var(--accent) 45%,var(--line))}.task-card.active small{color:var(--accent)}
+.task-note{font-size:12px;margin:0;line-height:1.45}
+@media(max-height:570px){.modal.header-hub .modal-card{max-height:94dvh}.hub-root{max-height:81dvh}.weather-cities{max-height:70px}}
